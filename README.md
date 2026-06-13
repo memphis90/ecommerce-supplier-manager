@@ -12,7 +12,7 @@ Simulazione di un sistema di gestione fornitori per un ecommerce. Permette di as
 
 ## Stack
 
-- **Backend** — Laravel 13, PHP 8.3, SQLite
+- **Backend** — Laravel 13, PHP 8.3, Mariadb
 - **Frontend** — Vue 3, Inertia.js v3, Tailwind CSS v4
 - **Auth** — Laravel Fortify
 - **Routing TS** — Laravel Wayfinder
@@ -43,8 +43,7 @@ cp .env.example .env
 # 5. Genera la chiave applicazione
 php artisan key:generate
 
-# 6. Crea il database SQLite
-touch database/database.sqlite
+# 6. Crea il database sql
 
 # 7. Esegui le migration e i seed
 php artisan migrate:fresh --seed
