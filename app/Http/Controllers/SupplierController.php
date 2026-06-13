@@ -27,13 +27,11 @@ class SupplierController extends Controller
     {
         $supplier->load(['products']);
 
-        $availableProducts = Product::whereNotIn('id', $supplier->products->pluck('id'))
-            ->orderBy('name')
-            ->get(['id', 'name', 'sku']);
+        $allProducts = Product::orderBy('name')->get(['id', 'name', 'sku']);
 
         return Inertia::render('suppliers/Show', [
             'supplier' => $supplier,
-            'availableProducts' => $availableProducts,
+            'allProducts' => $allProducts,
         ]);
     }
 

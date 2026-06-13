@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
 import {
     SidebarGroup,
     SidebarGroupContent,
@@ -6,7 +7,6 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { toUrl } from '@/lib/utils';
 import type { NavItem } from '@/types';
 
 type Props = {
@@ -15,6 +15,10 @@ type Props = {
 };
 
 defineProps<Props>();
+
+function isExternal(href: string): boolean {
+    return href.startsWith('http://') || href.startsWith('https://');
+}
 </script>
 
 <template>
@@ -29,13 +33,18 @@ defineProps<Props>();
                         as-child
                     >
                         <a
-                            :href="toUrl(item.href)"
+                            v-if="isExternal(item.href)"
+                            :href="item.href"
                             target="_blank"
                             rel="noopener noreferrer"
                         >
                             <component :is="item.icon" />
                             <span>{{ item.title }}</span>
                         </a>
+                        <Link v-else :href="item.href">
+                            <component :is="item.icon" />
+                            <span>{{ item.title }}</span>
+                        </Link>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
