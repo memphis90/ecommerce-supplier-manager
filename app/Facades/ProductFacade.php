@@ -19,7 +19,6 @@ class ProductFacade extends Facade
 
     /**
      * Offerta del fornitore attuale: il model Supplier con il pivot (qty/costo), o null.
-     *
      * Richiede $product->suppliers gia' caricata (eager load) per evitare N+1.
      */
     public static function currentOffer(Product $product): ?Supplier
